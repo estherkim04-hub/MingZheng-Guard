@@ -130,7 +130,7 @@ function orbitLanguage(root,host){
   '（成分：':' (ingredients: ','单剂量':'Dose','单位':'Unit','煎服法':'Method','删除此味药':'Remove this herb','未找到匹配包装编号':'No matching package number found','院外中成药更新':'Outside patent medicine updated','新增院外中成药 ':'Added outside patent medicine ','拟方更新':'Formula updated',
   '常规':'Usual','未选（未标生/制）':'Not chosen (raw / processed unmarked)','生品':'Raw','制品/炙品':'Processed / honey-fried','麸炒':'Bran-fried','盐炙':'Salt-fried','蜜炙':'Honey-fried','姜制':'Ginger-processed','法制':'Method-processed','本院常备':'Hospital stock','常规同煎':'Decoct together','先煎':'Decoct first','久煎':'Decoct long','后下':'Add later','包煎':'Wrap-decoct','冲服（日2次）':'Infuse (twice daily)','冲服/吞服':'Infuse / swallow','冲服':'Infuse','另炖':'Stew separately','毫克':'mg','（散剂冲服）':' (powder, infuse)',
   '每日 1 剂，分 2 次服':'1 dose daily, 2 divided servings','水煎服':'Decoct in water','核心门诊演示病例':'Core clinic demo cases','开发测试集（折叠收纳）':'Development test set (collapsed)','基础方':'Base formula','请检查病历内容':'Check the notes','已自动分流至 01–04 四区，请核对药名与剂量并确认合成资料':'Sorted into sections 01–04. Check herb names and doses and confirm synthetic data.','正在按原文整理四区':'Sorting the four sections from the original text','AI 分区未完成，请核对原文与四格':'AI sorting incomplete. Check the original text and the four boxes.','病历不能为空':'Notes cannot be empty','AI 已分区 · 请核对原句与拟方表':'AI sorted · check original lines and the formula table','本次执行轨迹':'This run\u2019s trail',
- '粘贴病历 / 拍照识别 / 语音口述 → 分流四格':'Paste notes / photo / dictation → sort into four boxes','开始口述':'Start dictation','停止录音':'Stop recording','或选择录音 ':'or choose a recording ','请用模拟内容口述，勿说真实患者信息。单次最长 60 秒，停止后才转写。':'Dictate made-up content only, never real patient details. Up to 60 seconds; transcribed after you stop.','录音已停止，正在转写…':'Recording stopped, transcribing…','语音转写原文，未修改字词。请回听核对，未标出的药名、剂量和「没有／停用」也可能听错。':'Transcript as heard, nothing corrected. Play it back and check: drug names, doses and “not taking / stopped” may be wrong even when not marked.','还有 ':'Still ','听到「':'Heard “','」，是否为：':'”. Is it: ','都不是，保留原文':'None of these, keep as heard','填入下方文本框':'Put into the text box below','已填入，请核对后分流':'Added. Check it, then sort',' 处疑似用词待选择':' unclear words to choose','正在录音 ':'Recording ',' 秒。说完后点「停止录音」。':' s. Click “Stop recording” when done.','语音转写未完成，请重试或手工输入':'Transcription failed. Try again or type instead.','录音超过 60 秒，请分段口述':'Over 60 seconds. Dictate in shorter parts.','请选择 60 秒以内的录音':'Choose a recording under 60 seconds.','无法使用麦克风，请在浏览器中允许访问，或选择录音文件':'Cannot use the microphone. Allow access in the browser or choose a recording.','录音过短或没有声音，请检查麦克风后重录':'Too short or silent. Check the microphone and record again.','未识别到语音，请重新录制或手工输入':'No speech recognised. Record again or type instead.','无法读取录音，请重新录制':'Cannot read the recording. Record again.','语音模型未就绪，请先安装语音组件，或手工输入':'The voice model is not installed yet. Install it, or type instead.','口述已填入文本框 · 请核对后点「自动分流填入四格」':'Dictation added to the text box · check it, then click “Auto-sort into four boxes”',
+ '粘贴病历 / 拍照识别 / 语音口述 → 分流四格':'Paste notes / photo / dictation → sort into four boxes','开始口述':'Start dictation','停止录音':'Stop recording','或选择录音 ':'or choose a recording ','请用模拟内容口述，勿说真实患者信息。单次最长 60 秒，停止后才转写。':'Dictate made-up content only, never real patient details. Up to 60 seconds; transcribed after you stop.','录音已停止，正在转写…':'Recording stopped, transcribing…','语音转写原文，未修改字词。请回听核对，未标出的药名、剂量和「没有／停用」也可能听错。':'Transcript as heard, nothing corrected. Play it back and check: drug names, doses and “not taking / stopped” may be wrong even when not marked.','还有 ':'Still ','」不在药名表，请回听核对：':'” is not a listed name. Play it back: ','听到「':'Heard “','」，是否为：':'”. Is it: ','都不是，保留原文':'None of these, keep as heard','保留原文':'Keep as heard','作为今日拟方填入':'Add as today’s formula','填入下方文本框':'Put into the text box below','已填入，请核对后分流':'Added. Check it, then sort',' 处用词待核对':' words left to check','正在录音 ':'Recording ',' 秒。说完后点「停止录音」。':' s. Click “Stop recording” when done.','语音转写未完成，请重试或手工输入':'Transcription failed. Try again or type instead.','录音超过 60 秒，请分段口述':'Over 60 seconds. Dictate in shorter parts.','请选择 60 秒以内的录音':'Choose a recording under 60 seconds.','无法使用麦克风，请在浏览器中允许访问，或选择录音文件':'Cannot use the microphone. Allow access in the browser or choose a recording.','录音过短或没有声音，请检查麦克风后重录':'Too short or silent. Check the microphone and record again.','未识别到语音，请重新录制或手工输入':'No speech recognised. Record again or type instead.','无法读取录音，请重新录制':'Cannot read the recording. Record again.','语音模型未就绪，请先安装语音组件，或手工输入':'The voice model is not installed yet. Install it, or type instead.','口述已填入文本框 · 请核对后点「自动分流填入四格」':'Dictation added to the text box · check it, then click “Auto-sort into four boxes”',
  '识别图片文字':'Read image text','选择合成病历图片':'Choose a synthetic note image','仅限合成图片，逐行转录后请对照原图核对。':'Synthetic images only. Check the transcription against the original.',
  '正在逐行转录，请稍候…':'Transcribing lines, please wait…','请选择 5 MB 以内的合成病历图片':'Choose a synthetic note image under 5 MB',
  '图片识别未完成，请人工录入或核对原文':'Image reading failed. Enter manually or check the original text.',
@@ -1950,18 +1950,20 @@ function heard29(d,audio){
  let at=0
  for(const s of d.suggestions){line.append(chars.slice(at,s.start).join(''));put(line,'mark',s.raw);at=s.end}
  line.append(chars.slice(at).join(''))
- const fill=document.createElement('button')
- fill.type='button'
+ const fills=[['填入下方文本框',false]]
+ if(d.formula)fills.unshift(['作为今日拟方填入',true])
+ const note=document.createElement('p'),actions=document.createElement('div')
+ actions.className='pick29'
  const update=()=>{
    const left=choice.filter(x=>x===null).length
-   fill.disabled=left>0
-   fill.textContent=left?'还有 '+left+' 处疑似用词待选择':'填入下方文本框'
+   note.textContent=left?'还有 '+left+' 处用词待核对':''
+   for(const b of actions.children)b.disabled=left>0
  }
  d.suggestions.forEach((s,i)=>{
    const row=put(out,'div','','pick29')
-   put(row,'span','听到「'+s.raw+'」，是否为：')
+   put(row,'span',s.names.length?'听到「'+s.raw+'」，是否为：':'「'+s.raw+'」不在药名表，请回听核对：')
    for(const name of [...s.names,s.raw]){
-     const b=put(row,'button',name===s.raw?'都不是，保留原文':name,'chip27')
+     const b=put(row,'button',name!==s.raw?name:s.names.length?'都不是，保留原文':'保留原文','chip27')
      b.type='button';b.setAttribute('aria-pressed','false')
      b.onclick=()=>{
        choice[i]=name
@@ -1970,18 +1972,33 @@ function heard29(d,audio){
      }
    }
  })
- out.append(fill);update()
- fill.onclick=()=>{
-   let result='',from=0
-   d.suggestions.forEach((s,i)=>{result+=chars.slice(from,s.start).join('')+choice[i];from=s.end})
-   result+=chars.slice(from).join('')
-   const lines=result.replace(/([。！？])(?=.)/g,'$1\n'),old=$('paste20').value.trimEnd()
-   $('paste20').value=(old?old+'\n':'')+lines
-   synthConfirmed28=false;sortMeta28=null;renderSortMeta28()
-   fill.disabled=true;fill.textContent='已填入，请核对后分流'
-   text('msg15','口述已填入文本框 · 请核对后点「自动分流填入四格」')
-   $('paste20').focus()
+ // Names spoken without a pause get a separator. Words change only where the doctor chose one.
+ const finish=()=>{
+   let result=''
+   for(let i=0;i<chars.length;){
+     if((d.breaks||[]).includes(i))result+='、'
+     const n=d.suggestions.findIndex(s=>s.start===i)
+     result+=n<0?chars[i]:choice[n]
+     i=n<0?i+1:d.suggestions[n].end
+   }
+   return result
  }
+ for(const [label,formula] of fills){
+   const b=put(actions,'button',label)
+   b.type='button'
+   b.onclick=()=>{
+     const said=finish(),old=$('paste20').value.trimEnd()
+     const lines=formula?'今日拟方：'+said.replace(/^(?:今日|今天)?(?:的)?(?:中药)?(?:处方|拟方|方子)(?:是|为|[：:，,])?/,'').replace(/[。！？]+$/,'').replace(/[。！？]/g,'、')
+       :said.replace(/([。！？])(?=.)/g,'$1\n')
+     $('paste20').value=(old?old+'\n':'')+lines
+     synthConfirmed28=false;sortMeta28=null;renderSortMeta28()
+     for(const x of actions.children)x.disabled=true
+     note.textContent='已填入，请核对后分流'
+     text('msg15','口述已填入文本框 · 请核对后点「自动分流填入四格」')
+     $('paste20').focus()
+   }
+ }
+ out.append(note,actions);update()
 }
 async function voice29(blob){
  if(playback||intake012||taskTimer16!==null)return

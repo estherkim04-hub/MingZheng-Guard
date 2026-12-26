@@ -86,13 +86,30 @@ class Suggest(unittest.TestCase):
         self.assertEqual(self.names('绿比格雷一直在吃，没有停。'), [('绿比格雷','氯吡格雷')])
         self.assertEqual(self.names('黄芪30克，白竹15克。'), [('白竹','白术')])
 
+    def test_misheard_herbs(self):
+        # First microphone test. 房风 sounds like 防风; 川刺 is flagged because it stands in a herb list.
+        text = '白芍当归川刺生地黄房风、何首乌、黄芪甘草、黄药子。'
+        self.assertEqual(self.names(text), [('川刺','川芎'),('房风','防风')])
+        plan = asr.layout(text, asr.suggest(text))
+        self.assertTrue(plan['formula'])
+        self.assertEqual([text[:i][-1]+text[i] for i in plan['breaks']], ['芍当','归川','刺生','黄房','芪甘'])
+        self.assertEqual(self.names('当归10克、白吉利10克、房风9克'), [('白吉利','白蒺藜'),('房风','防风')])
+
+    def test_unknown_item(self):
+        self.assertEqual([(s['raw'], s['names']) for s in asr.suggest('黄芪、当归、阿猫阿狗、白术')], [('阿猫阿狗', [])])
+
+    def test_quick_herbs_match_page(self):
+        page = Path('orbit.js').read_text('utf8').split('COMMON_HERBS27=[')[1].split(']')[0]
+        self.assertEqual(set(page.replace("'", '').split(',')), asr.QUICK_HERBS)
+
     def test_status_words(self):
         self.assertEqual(self.names('上周婷用伊立替康。'), [('婷用','停用')])
 
     def test_no_suggestion(self):
         # Written correctly, Traditional, not listed, or a different herb with a close sound.
         for text in ('目前服用伊立替康、利伐沙班。','目前服用華法林。','目前服用艾多沙班。','黄芩10克，白芍15克。',
-                     '最近胃口不好，晚上睡不着，没有发烧。','胰腺癌术后，肿瘤病史明确。'):
+                     '最近胃口不好，晚上睡不着，没有发烧。','胰腺癌术后，肿瘤病史明确。',
+                     '处方是黄芪、白术，每天一剂，水煎服七剂。','患者说昨天买了黄芪、当归，回家自己煮。','附子理中丸、海藻10克、党参15克。'):
             self.assertEqual(self.names(text), [], text)
 
 

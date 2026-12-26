@@ -2,7 +2,7 @@
 
   python flow29_smoke.py [screenshot folder]
 
-Uses a fixed transcript so it runs without the voice model. With the model installed it also
+Uses a fixed transcript so it runs without the voice model, but needs pypinyin. With the model installed it also
 sends samples/synthetic-voice/dictation.wav through the real transcription.
 """
 import json,sys,threading
@@ -41,8 +41,8 @@ with sync_playwright() as pw:
     expect(p.locator('#orb-sort20')).to_be_disabled()
     assert not sent
     mic.click()
-    fill=out.locator('button').last
-    expect(fill).to_have_text('还有 2 处疑似用词待选择')
+    fill=out.get_by_role('button',name='填入下方文本框')
+    expect(out).to_contain_text('还有 2 处用词待核对')
     expect(fill).to_be_disabled()
     expect(mic).to_have_text('开始口述')
     assert len(asr.samples(sent[0]))>asr.RATE
@@ -62,6 +62,23 @@ with sync_playwright() as pw:
     expect(p.locator('#orb-med20')).to_have_value('目前服用利伐沙班，每天一次。')
     # The unlisted name is not dropped: it stays where the doctor can see it.
     expect(p.locator('#orb-note15')).to_have_value('上周停用伊利替康。')
+    # A formula read out without pauses, as in the first microphone test: 川芎 and 防风 were misheard.
+    herbs='白芍当归川刺生地黄房风、何首乌、黄芪甘草、黄药子。'
+    found=asr.suggest(herbs)
+    reply=dict(status=200,json=dict(text=herbs,suggestions=found,**asr.layout(herbs,found)))
+    box.fill('合成测试')
+    p.set_input_files('#orb-voiceFile29',WAV)
+    use=out.get_by_role('button',name='作为今日拟方填入')
+    expect(use).to_be_disabled()
+    if snaps:
+        out.scroll_into_view_if_needed()
+        p.screenshot(path=str(snaps/'herbs.png'))
+    for name in ('川芎','防风'):
+        out.get_by_role('button',name=name,exact=True).click()
+    use.click()
+    assert box.input_value()=='合成测试\n今日拟方：白芍、当归、川芎、生地黄、防风、何首乌、黄芪、甘草、黄药子'
+    p.click('#orb-sort20')
+    expect(p.locator('#orb-rxBody27 tr')).to_have_count(9)
     # Failure and warning messages leave the text box alone and unlock the page.
     for r,message in ((dict(status=503,json=dict(error='语音模型未就绪，请先安装语音组件，或手工输入')),'语音模型未就绪'),
                       (dict(status=200,json=dict(warning='录音过短或没有声音，请检查麦克风后重录')),'录音过短')):
