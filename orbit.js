@@ -130,6 +130,7 @@ function orbitLanguage(root,host){
   '（成分：':' (ingredients: ','单剂量':'Dose','单位':'Unit','煎服法':'Method','删除此味药':'Remove this herb','未找到匹配包装编号':'No matching package number found','院外中成药更新':'Outside patent medicine updated','新增院外中成药 ':'Added outside patent medicine ','拟方更新':'Formula updated',
   '常规':'Usual','未选（未标生/制）':'Not chosen (raw / processed unmarked)','生品':'Raw','制品/炙品':'Processed / honey-fried','麸炒':'Bran-fried','盐炙':'Salt-fried','蜜炙':'Honey-fried','姜制':'Ginger-processed','法制':'Method-processed','本院常备':'Hospital stock','常规同煎':'Decoct together','先煎':'Decoct first','久煎':'Decoct long','后下':'Add later','包煎':'Wrap-decoct','冲服（日2次）':'Infuse (twice daily)','冲服/吞服':'Infuse / swallow','冲服':'Infuse','另炖':'Stew separately','毫克':'mg','（散剂冲服）':' (powder, infuse)',
   '每日 1 剂，分 2 次服':'1 dose daily, 2 divided servings','水煎服':'Decoct in water','核心门诊演示病例':'Core clinic demo cases','开发测试集（折叠收纳）':'Development test set (collapsed)','基础方':'Base formula','请检查病历内容':'Check the notes','已自动分流至 01–04 四区，请核对药名与剂量并确认合成资料':'Sorted into sections 01–04. Check herb names and doses and confirm synthetic data.','正在按原文整理四区':'Sorting the four sections from the original text','AI 分区未完成，请核对原文与四格':'AI sorting incomplete. Check the original text and the four boxes.','病历不能为空':'Notes cannot be empty','AI 已分区 · 请核对原句与拟方表':'AI sorted · check original lines and the formula table','本次执行轨迹':'This run\u2019s trail',
+ '粘贴病历 / 拍照识别 / 语音口述 → 分流四格':'Paste notes / photo / dictation → sort into four boxes','开始口述':'Start dictation','停止录音':'Stop recording','或选择录音 ':'or choose a recording ','请用模拟内容口述，勿说真实患者信息。单次最长 60 秒，停止后才转写。':'Dictate made-up content only, never real patient details. Up to 60 seconds; transcribed after you stop.','录音已停止，正在转写…':'Recording stopped, transcribing…','语音转写原文，未修改字词。请回听核对，未标出的药名、剂量和「没有／停用」也可能听错。':'Transcript as heard, nothing corrected. Play it back and check: drug names, doses and “not taking / stopped” may be wrong even when not marked.','还有 ':'Still ','听到「':'Heard “','」，是否为：':'”. Is it: ','都不是，保留原文':'None of these, keep as heard','填入下方文本框':'Put into the text box below','已填入，请核对后分流':'Added. Check it, then sort',' 处疑似用词待选择':' unclear words to choose','正在录音 ':'Recording ',' 秒。说完后点「停止录音」。':' s. Click “Stop recording” when done.','语音转写未完成，请重试或手工输入':'Transcription failed. Try again or type instead.','录音超过 60 秒，请分段口述':'Over 60 seconds. Dictate in shorter parts.','请选择 60 秒以内的录音':'Choose a recording under 60 seconds.','无法使用麦克风，请在浏览器中允许访问，或选择录音文件':'Cannot use the microphone. Allow access in the browser or choose a recording.','录音过短或没有声音，请检查麦克风后重录':'Too short or silent. Check the microphone and record again.','未识别到语音，请重新录制或手工输入':'No speech recognised. Record again or type instead.','无法读取录音，请重新录制':'Cannot read the recording. Record again.','语音模型未就绪，请先安装语音组件，或手工输入':'The voice model is not installed yet. Install it, or type instead.','口述已填入文本框 · 请核对后点「自动分流填入四格」':'Dictation added to the text box · check it, then click “Auto-sort into four boxes”',
  '识别图片文字':'Read image text','选择合成病历图片':'Choose a synthetic note image','仅限合成图片，逐行转录后请对照原图核对。':'Synthetic images only. Check the transcription against the original.',
  '正在逐行转录，请稍候…':'Transcribing lines, please wait…','请选择 5 MB 以内的合成病历图片':'Choose a synthetic note image under 5 MB',
  '图片识别未完成，请人工录入或核对原文':'Image reading failed. Enter manually or check the original text.',
@@ -1166,7 +1167,7 @@ function task16(label){
  const running=!!label
  $('task16').hidden=!running
  const gateLocked=!running&&step15===1&&!gatesReady28()
- for(const id of ['next15','back15','caseSelect27','hx20','med20','paste20','sort20','ocrFile','ocrBtn','note15','rx15','ok15','ai16','full15','example15','rxAdd27','rxSplit27','rxPaste27']){
+ for(const id of ['next15','back15','caseSelect27','hx20','med20','paste20','sort20','ocrFile','ocrBtn','mic29','voiceFile29','note15','rx15','ok15','ai16','full15','example15','rxAdd27','rxSplit27','rxPaste27']){
    if($(id))$(id).disabled=id==='next15'?(running||gateLocked):running
  }
  if(!running){clearInterval(taskTimer16);taskTimer16=null;return}
@@ -1911,6 +1912,124 @@ $('ocrBtn').onclick=async()=>{
  }
 }
 $('ocrFile').onchange=()=>{synthConfirmed28=false;$('ocrOut').hidden=true;$('ocrOut').replaceChildren()}
+/* ---- v0.29 dictation: record, stop, then transcribe. Similar drug names are chosen by the doctor ---- */
+const VOICE_LIMIT29=60
+let recorder29=null,voiceUrl29=''
+function voiceNote29(message,cls='warn29'){
+ const out=$('voiceOut29')
+ out.hidden=false;out.replaceChildren();put(out,'p',message,cls)
+}
+function mic29(on){
+ $('mic29').setAttribute('aria-pressed',on)
+ text('mic29',on?'停止录音':'开始口述')
+ for(const id of ['voiceFile29','ocrBtn','ocrFile','sort20','caseSelect27'])if($(id))$(id).disabled=on
+}
+async function wav29(blob){
+ const context=new AudioContext()
+ let audio
+ try{audio=await context.decodeAudioData(await blob.arrayBuffer())}finally{context.close()}
+ if(audio.duration>VOICE_LIMIT29+1)throw Error('long')
+ const length=Math.min(Math.ceil(audio.duration*16000),VOICE_LIMIT29*16000)
+ const mono=new OfflineAudioContext(1,Math.max(1,length),16000),source=mono.createBufferSource()
+ source.buffer=audio;source.connect(mono.destination);source.start()
+ const data=(await mono.startRendering()).getChannelData(0),view=new DataView(new ArrayBuffer(44+data.length*2))
+ const tag=(at,s)=>[...s].forEach((c,i)=>view.setUint8(at+i,c.charCodeAt(0)))
+ tag(0,'RIFF');view.setUint32(4,36+data.length*2,true);tag(8,'WAVEfmt ');view.setUint32(16,16,true)
+ view.setUint16(20,1,true);view.setUint16(22,1,true);view.setUint32(24,16000,true);view.setUint32(28,32000,true)
+ view.setUint16(32,2,true);view.setUint16(34,16,true);tag(36,'data');view.setUint32(40,data.length*2,true)
+ data.forEach((x,i)=>view.setInt16(44+i*2,Math.max(-1,Math.min(1,x))*32767,true))
+ return new Blob([view],{type:'audio/wav'})
+}
+function heard29(d,audio){
+ const out=$('voiceOut29'),chars=Array.from(d.text),choice=d.suggestions.map(()=>null)
+ out.replaceChildren()
+ put(out,'p','语音转写原文，未修改字词。请回听核对，未标出的药名、剂量和「没有／停用」也可能听错。')
+ if(voiceUrl29)URL.revokeObjectURL(voiceUrl29)
+ const player=put(out,'audio','');player.controls=true;player.src=voiceUrl29=URL.createObjectURL(audio)
+ const line=put(out,'p','','heard29')
+ let at=0
+ for(const s of d.suggestions){line.append(chars.slice(at,s.start).join(''));put(line,'mark',s.raw);at=s.end}
+ line.append(chars.slice(at).join(''))
+ const fill=document.createElement('button')
+ fill.type='button'
+ const update=()=>{
+   const left=choice.filter(x=>x===null).length
+   fill.disabled=left>0
+   fill.textContent=left?'还有 '+left+' 处疑似用词待选择':'填入下方文本框'
+ }
+ d.suggestions.forEach((s,i)=>{
+   const row=put(out,'div','','pick29')
+   put(row,'span','听到「'+s.raw+'」，是否为：')
+   for(const name of [...s.names,s.raw]){
+     const b=put(row,'button',name===s.raw?'都不是，保留原文':name,'chip27')
+     b.type='button';b.setAttribute('aria-pressed','false')
+     b.onclick=()=>{
+       choice[i]=name
+       for(const other of row.querySelectorAll('button')){other.classList.toggle('on',other===b);other.setAttribute('aria-pressed',other===b)}
+       update()
+     }
+   }
+ })
+ out.append(fill);update()
+ fill.onclick=()=>{
+   let result='',from=0
+   d.suggestions.forEach((s,i)=>{result+=chars.slice(from,s.start).join('')+choice[i];from=s.end})
+   result+=chars.slice(from).join('')
+   const lines=result.replace(/([。！？])(?=.)/g,'$1\n'),old=$('paste20').value.trimEnd()
+   $('paste20').value=(old?old+'\n':'')+lines
+   synthConfirmed28=false;sortMeta28=null;renderSortMeta28()
+   fill.disabled=true;fill.textContent='已填入，请核对后分流'
+   text('msg15','口述已填入文本框 · 请核对后点「自动分流填入四格」')
+   $('paste20').focus()
+ }
+}
+async function voice29(blob){
+ if(playback||intake012||taskTimer16!==null)return
+ const rev=epoch,lockIds=['mic29','voiceFile29','ocrBtn','ocrFile','sort20','caseSelect27','next15']
+ for(const id of lockIds)if($(id))$(id).disabled=true
+ voiceNote29('录音已停止，正在转写…','')
+ try{
+   const body=await wav29(blob)
+   const res=await fetch('/api/asr',{method:'POST',headers:{'X-Guard':'assist','X-Synthetic':'yes','Content-Type':'audio/wav'},body,signal:AbortSignal.timeout(65000)})
+   const d=await res.json().catch(()=>({}))
+   if(rev!==epoch){$('voiceOut29').hidden=true;return}
+   if(!res.ok||d.warning)voiceNote29(d.warning||d.error||'语音转写未完成，请重试或手工输入')
+   else heard29(d,body)
+ }catch(e){
+   voiceNote29(e.message==='long'?'录音超过 60 秒，请分段口述':'语音转写未完成，请重试或手工输入')
+ }finally{
+   for(const id of lockIds)if($(id))$(id).disabled=id==='next15'?(step15===1&&!gatesReady28()):false
+ }
+}
+$('mic29').onclick=async()=>{
+ if(recorder29){if(recorder29.state==='recording')recorder29.stop();return}
+ if(playback||intake012||taskTimer16!==null)return
+ $('mic29').disabled=true
+ let stream
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}
+ catch{voiceNote29('无法使用麦克风，请在浏览器中允许访问，或选择录音文件');return}
+ finally{$('mic29').disabled=false}
+ const chunks=[],rec=recorder29=new MediaRecorder(stream),start=performance.now()
+ const clock=()=>{
+   const s=Math.floor((performance.now()-start)/1000)
+   voiceNote29('正在录音 '+s+' / '+VOICE_LIMIT29+' 秒。说完后点「停止录音」。','')
+   if(s>=VOICE_LIMIT29&&rec.state==='recording')rec.stop()
+ }
+ const timer=setInterval(clock,500)
+ rec.ondataavailable=e=>chunks.push(e.data)
+ rec.onstop=()=>{
+   clearInterval(timer);stream.getTracks().forEach(t=>t.stop());recorder29=null;mic29(false)
+   voice29(new Blob(chunks,{type:rec.mimeType}))
+ }
+ rec.start();mic29(true);clock()
+}
+$('voiceFile29').onchange=()=>{
+ const file=$('voiceFile29').files[0]
+ $('voiceFile29').value=''
+ if(!file)return
+ if(file.size>20000000)voiceNote29('请选择 60 秒以内的录音')
+ else voice29(file)
+}
 let sortMeta28=null
 function renderSortMeta28(){
  const el=$('sortMeta28')
@@ -1975,7 +2094,7 @@ $('task16').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();$
 function copy15(){
  if(mapped20!==field('input').value)partition20(field('input').value)
  $('import20').hidden=!!intake012
- const ocrRow=$('ocrFile')?.closest('.ocrRow28');if(ocrRow)ocrRow.hidden=!!playback
+ for(const id of ['ocrFile','mic29']){const row=$(id)?.closest('.ocrRow28');if(row)row.hidden=!!playback}
  for(const id of parts20)$(id).readOnly=!!intake012
  $('ok15').checked=playback?true:field('ok').checked
  if(playback)field('ok').checked=true

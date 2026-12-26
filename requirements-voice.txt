@@ -1,0 +1,4 @@
+sherpa-onnx==2.0.4
+pypinyin>=0.55,<1
+numpy
+certifi

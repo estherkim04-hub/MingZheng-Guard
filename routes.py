@@ -2,7 +2,7 @@ from flask import request, abort, jsonify
 from pilot import SAMPLES, TASKS, FACT, LABEL, program, decide, digest
 from live import infer
 
-IMAGE_ENDPOINTS = {'/api/ocr', '/api/tongue'}
+IMAGE_ENDPOINTS = {'/api/ocr', '/api/tongue', '/api/asr'}
 JSON_MAX_BYTES = 24_576
 
 

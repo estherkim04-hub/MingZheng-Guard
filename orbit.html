@@ -626,6 +626,14 @@ dialog::backdrop{background:#020914bd;backdrop-filter:blur(8px)}
 .ocrRow28 button{flex:0 0 auto}
 .ocrRow28 small{color:#7f9aab;font-size:11.5px;flex:1 1 100%}
 #orb-ocrOut{margin:6px 0 2px;padding:8px 10px;border-radius:8px;border:1px solid #2b4659;background:#0b1c2b;color:#cfe3ef;font-size:12.5px;line-height:1.6}
+#orb-voiceOut29{margin:6px 0 10px;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:#0b0b0e;color:#e4e4e7;font-size:13px;line-height:1.7}
+#orb-voiceOut29 audio{display:block;width:100%;height:34px;margin:6px 0}
+#orb-voiceOut29 .heard29{font-size:15px;color:#fafafa}
+#orb-voiceOut29 mark{display:inline!important;margin:0!important;background:#fbbf2433!important;color:#fde68a!important;border:0!important;border-bottom:1px solid #fbbf24!important;border-radius:3px!important;padding:1px 3px!important}
+#orb-voiceOut29 .pick29{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+#orb-voiceOut29 .warn29{color:#fb923c}
+.ocrRow28 .voiceFile29{display:flex!important;white-space:nowrap;align-items:center;gap:8px;flex:1 1 200px;margin:0;font-size:12.5px}
+#orb-mic29[aria-pressed=true]{background:#b91c1c!important;border-color:#ef4444!important;color:#fff!important}
 #orb-ocrOut .ocrLow28{color:#f0c987}
 #orb-ocrOut .ocrWarn28{color:#e9a07a}
 #orb-sortMeta28{margin:6px 0 2px;padding:7px 10px;border-radius:8px;border:1px solid #2b4659;background:#0b1c2b;color:#cfe3ef;font-size:12px;line-height:1.6}
@@ -1152,9 +1160,11 @@ button.proofCard:hover,.sourceLink:hover{border-color:rgba(255,255,255,.26)!impo
 </div>
 <p id="orb-hint22" hidden></p>
 <div id="orb-import20">
-<details><summary>粘贴病历 / 拍照识别 → 分流四格</summary>
+<details><summary>粘贴病历 / 拍照识别 / 语音口述 → 分流四格</summary>
 <div class="ocrRow28"><input id="orb-ocrFile" type="file" accept="image/jpeg,image/png" aria-label="选择合成病历图片"><button id="orb-ocrBtn" type="button">识别图片文字</button><small>逐行转录后请对照原图核对。</small></div>
 <div id="orb-ocrOut" hidden></div>
+<div class="ocrRow28"><button id="orb-mic29" type="button">开始口述</button><label class="voiceFile29">或选择录音 <input id="orb-voiceFile29" type="file" accept="audio/*"></label><small>请用模拟内容口述，勿说真实患者信息。单次最长 60 秒，停止后才转写。</small></div>
+<div id="orb-voiceOut29" hidden></div>
 <textarea id="orb-paste20" placeholder="可粘贴整段病历，拟方另起一行以“今日拟方：”开头，系统将自动分流至 01–04 四区并拆行填表。"></textarea>
 <button id="orb-sort20" type="button">自动分流填入四格</button> <small>AI 优先，不可用时自动回退规则。</small></details>
 <div id="orb-sortMeta28" hidden></div></div>
