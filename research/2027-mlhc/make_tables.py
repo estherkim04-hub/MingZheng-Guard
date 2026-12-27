@@ -1,0 +1,70 @@
+"""Aggregate results/*.json into a reproducible Markdown summary table (results/SUMMARY.md)."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import List
+
+HERE = Path(__file__).resolve().parent
+RESULTS = HERE / "results"
+OUT = RESULTS / "SUMMARY.md"
+
+
+def _row(label: str, s: dict) -> str:
+    return (
+        f"| {label} | {s.get('n', '-')} "
+        f"| {s.get('l1_miss_rate', 0.0):.3f} "
+        f"| {s.get('l2_miss_rate', 0.0):.3f} "
+        f"| {s.get('defer_rate', 0.0):.3f} "
+        f"| {s.get('false_defer_rate', 0.0):.3f} "
+        f"| {s.get('fp_per_case', 0.0):.3f} "
+        f"| {s.get('avg_cost', 0.0):.2f} "
+        f"| {s.get('avg_loss', 0.0):.2f} |"
+    )
+
+
+def main() -> None:
+    lines: List[str] = [
+        "# 实验结果汇总（自动生成）",
+        "",
+        "> 由 `python research/2027-mlhc/make_tables.py` 直接从 `results/*.json` 生成，请勿手改。",
+        "",
+        "| 实验 / 策略 | `n` | `L1漏报` ↓ | `L2漏报` ↓ | `弃权率` ↓ | `误弃权` ↓ | `误报/例` ↓ | `平均成本` | `平均损失` ↓ |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+
+    smoke_p = RESULTS / "smoke_summary.json"
+    if smoke_p.exists():
+        d = json.loads(smoke_p.read_text(encoding="utf-8"))
+        for pol, s in d.get("policies", {}).items():
+            lines.append(_row(f"`{pol}` (offline smoke)", s))
+
+    e1_p = RESULTS / "e1_e3_summary.json"
+    if e1_p.exists():
+        d = json.loads(e1_p.read_text(encoding="utf-8"))
+        for temp, s in d.get("e1_paradox_sweep", {}).items():
+            lines.append(_row(f"`pi_voi` ({temp})", s))
+        for temp, entry in d.get("e3_conformal_by_temp", {}).items():
+            if temp == "T=4.0":
+                lines.append(_row(f"`pi_voi` ungated ({temp})", entry["ungated"]))
+                for ak, s in entry.get("conformal", {}).items():
+                    lines.append(_row(f"`pi_voi_conformal` ({temp}, {ak}, τ̂={s.get('tau_hat')})", s))
+
+    for p in sorted(RESULTS.glob("api_probe_*.json")):
+        d = json.loads(p.read_text(encoding="utf-8"))
+        tag = "no-defer" if d.get("no_defer") else "allow-defer"
+        if d.get("summary"):
+            lines.append(_row(f"`{d['model']}` (1-turn, {tag})", d["summary"]))
+
+    for p in sorted(RESULTS.glob("multiturn_*.json")):
+        d = json.loads(p.read_text(encoding="utf-8"))
+        if d.get("summary"):
+            lines.append(_row(f"`{d['model']}` ({d.get('mode', 'mt')})", d["summary"]))
+
+    lines.append("")
+    OUT.write_text("\n".join(lines), encoding="utf-8")
+    print(f"Wrote {OUT} ({len(lines)} lines)")
+
+
+if __name__ == "__main__":
+    main()
