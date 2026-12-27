@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "unseen_rules": 16,
+    "seeds": [
+      42,
+      123,
+      2026,
+      7,
+      999
+    ],
+    "n_per_seed": 100,
+    "action_costs": {
+      "read_record": 0.5,
+      "ask_clinician": 0.8,
+      "ask_patient": 1.0,
+      "check_lab": 1.5
+    }
+  },
+  "ablations": {
+    "full_voi": {
+      "n": 500,
+      "l1_miss_rate": 0.002,
+      "l2_miss_rate": 0.09,
+      "fp_per_case": 0.478,
+      "defer_rate": 0.0,
+      "false_defer_rate": 0.0,
+      "avg_cost": 1.6204,
+      "avg_loss": 7.4444,
+      "l1_error_breakdown": {
+        "asked_wrong_target": 1
+      },
+      "action_counts": {
+        "ask_clinician": 949,
+        "ask_patient": 50,
+        "read_record": 2
+      }
+    },
+    "minus_evoi": {
+      "n": 500,
+      "l1_miss_rate": 0.002,
+      "l2_miss_rate": 0.074,
+      "fp_per_case": 0.714,
+      "defer_rate": 0.0,
+      "false_defer_rate": 0.0,
+      "avg_cost": 1.8576,
+      "avg_loss": 9.2496,
+      "l1_error_breakdown": {
+        "asked_wrong_target": 1
+      },
+      "action_counts": {
+        "ask_clinician": 356,
+        "ask_patient": 340,
+        "read_record": 608
+      }
+    },
+    "minus_rho": {
+      "n": 500,
+      "l1_miss_rate": 0.0,
+      "l2_miss_rate": 0.076,
+      "fp_per_case": 0.434,
+      "defer_rate": 0.0,
+      "false_defer_rate": 0.0,
+      "avg_cost": 1.9228,
+      "avg_loss": 6.9148,
+      "l1_error_breakdown": {},
+      "action_counts": {
+        "read_record": 1614,
+        "ask_clinician": 193
+      }
+    },
+    "minus_check": {
+      "n": 500,
+      "l1_miss_rate": 0.002,
+      "l2_miss_rate": 0.09,
+      "fp_per_case": 0.512,
+      "defer_rate": 0.0,
+      "false_defer_rate": 0.0,
+      "avg_cost": 2.0,
+      "avg_loss": 8.096,
+      "l1_error_breakdown": {
+        "asked_wrong_target": 1
+      },
+      "action_counts": {
+        "ask_patient": 1000
+      }
+    },
+    "minus_ask_cost": {
+      "n": 500,
+      "l1_miss_rate": 0.002,
+      "l2_miss_rate": 0.09,
+      "fp_per_case": 0.478,
+      "defer_rate": 0.0,
+      "false_defer_rate": 0.0,
+      "avg_cost": 1.6216,
+      "avg_loss": 7.4456,
+      "l1_error_breakdown": {
+        "asked_wrong_target": 1
+      },
+      "action_counts": {
+        "ask_clinician": 946,
+        "ask_patient": 54
+      }
+    }
+  }
+}

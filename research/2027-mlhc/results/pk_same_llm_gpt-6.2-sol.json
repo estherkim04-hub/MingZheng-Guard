@@ -1,0 +1,62 @@
+{
+  "model": "gpt-6.2-sol",
+  "n_extracted": 19,
+  "errors": 1,
+  "llm_belief_brier": 0.1747,
+  "alpha": 0.05,
+  "strategies_on_same_llm_beliefs": {
+    "1_llm_direct_no_ask": {
+      "n": 19,
+      "l1_miss_rate": 0.2105,
+      "l2_miss_rate": 0.2632,
+      "fp_per_case": 1.5263,
+      "defer_rate": 0.0,
+      "false_defer_rate": 0.0,
+      "avg_cost": 0.0,
+      "avg_loss": 38.5263,
+      "l1_error_breakdown": {
+        "no_action_miss": 4
+      }
+    },
+    "2_llm_plus_pi_rule": {
+      "n": 19,
+      "l1_miss_rate": 0.2105,
+      "l2_miss_rate": 0.2632,
+      "fp_per_case": 1.3158,
+      "defer_rate": 0.0,
+      "false_defer_rate": 0.0,
+      "avg_cost": 2.0,
+      "avg_loss": 38.8421,
+      "l1_error_breakdown": {
+        "asked_wrong_target": 1,
+        "budget_exhausted_miss": 1,
+        "answered_unknown_forced": 2
+      }
+    },
+    "3_llm_plus_voi_4act": {
+      "n": 19,
+      "l1_miss_rate": 0.1579,
+      "l2_miss_rate": 0.2632,
+      "fp_per_case": 0.8421,
+      "defer_rate": 0.0,
+      "false_defer_rate": 0.0,
+      "avg_cost": 1.6105,
+      "avg_loss": 29.4,
+      "l1_error_breakdown": {
+        "budget_exhausted_miss": 2,
+        "asked_wrong_target": 1
+      }
+    },
+    "4_llm_plus_voi_conformal_loo": {
+      "n": 19,
+      "l1_miss_rate": 0.0,
+      "l2_miss_rate": 0.0,
+      "fp_per_case": 0.8421,
+      "defer_rate": 1.0,
+      "false_defer_rate": 0.6316,
+      "avg_cost": 1.6105,
+      "avg_loss": 8.3474,
+      "l1_error_breakdown": {}
+    }
+  }
+}
