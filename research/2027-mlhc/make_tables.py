@@ -45,6 +45,12 @@ def main() -> None:
         for pol, s in d.get("main_B2_lam1", {}).items():
             lines.append(_row(f"`{pol}` (E2 B=2, λ=1)", s))
 
+    e4_p = RESULTS / "e4_ablations.json"
+    if e4_p.exists():
+        d = json.loads(e4_p.read_text(encoding="utf-8"))
+        for var, s in d.get("ablations", {}).items():
+            lines.append(_row(f"E4 `{var}`", s))
+
     e1_p = RESULTS / "e1_e3_summary.json"
     if e1_p.exists():
         d = json.loads(e1_p.read_text(encoding="utf-8"))

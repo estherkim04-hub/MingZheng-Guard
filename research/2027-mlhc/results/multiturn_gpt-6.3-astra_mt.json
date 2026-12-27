@@ -1,0 +1,20 @@
+{
+  "model": "gpt-6.3-astra",
+  "mode": "multiturn_B2",
+  "budget": 2.0,
+  "n_cases": 15,
+  "errors": 1,
+  "summary": {
+    "n": 14,
+    "l1_miss_rate": 0.0714,
+    "l2_miss_rate": 0.0,
+    "fp_per_case": 0.9286,
+    "defer_rate": 0.8571,
+    "false_defer_rate": 0.5714,
+    "avg_cost": 0.4,
+    "avg_loss": 14.9714,
+    "l1_error_breakdown": {
+      "asked_wrong_target": 1
+    }
+  }
+}

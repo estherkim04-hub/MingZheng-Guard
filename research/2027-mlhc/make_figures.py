@@ -94,9 +94,47 @@ def plot_fig4_conformal() -> None:
     plt.close(fig)
 
 
+def plot_fig2_breakdown() -> None:
+    """Plot L1 error decomposition across policies and live LLM runs."""
+    labels, counts = [], []
+    e2_p = RESULTS / "e2_summary.json"
+    if e2_p.exists():
+        d = json.loads(e2_p.read_text(encoding="utf-8"))["main_B2_lam1"]
+        for pol in ("no_ask", "pi_rule", "max_entropy", "static_severity", "pi_voi"):
+            b = d.get(pol, {}).get("l1_error_breakdown", {})
+            if b:
+                labels.append(f"{pol}\n(N=500)")
+                counts.append(b)
+    for p in sorted(RESULTS.glob("multiturn_*_mt_nodefer.json")):
+        d = json.loads(p.read_text(encoding="utf-8"))
+        b = d.get("summary", {}).get("l1_error_breakdown", {})
+        if b:
+            n = d.get("summary", {}).get("n", "?")
+            labels.append(f"{d['model']}\nno-defer (n={n})")
+            counts.append(b)
+    if not labels:
+        return
+    buckets = sorted({k for c in counts for k in c})
+    colors = ["#dc2626", "#f59e0b", "#6366f1", "#0ea5e9", "#64748b"]
+    fig, ax = plt.subplots(figsize=(6.8, 3.8))
+    bottoms = [0] * len(labels)
+    for idx, bk in enumerate(buckets):
+        vals = [c.get(bk, 0) for c in counts]
+        ax.bar(labels, vals, bottom=bottoms, label=bk, color=colors[idx % len(colors)], width=0.55)
+        bottoms = [b + v for b, v in zip(bottoms, vals)]
+    ax.set_ylabel("L1 Miss Count")
+    ax.set_title("Fig.2  L1 Severe Miss Error Decomposition")
+    ax.grid(axis="y", alpha=0.25)
+    ax.legend(fontsize=8)
+    fig.tight_layout()
+    fig.savefig(FIG_DIR / "fig2_error_breakdown.png", dpi=160)
+    plt.close(fig)
+
+
 def main() -> None:
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     plot_fig1_paradox()
+    plot_fig2_breakdown()
     plot_fig3_pareto()
     plot_fig4_conformal()
     print("Generated figures in", FIG_DIR)

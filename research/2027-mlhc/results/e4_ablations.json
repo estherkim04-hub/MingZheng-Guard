@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "unseen_rules": 16,
+    "seeds": [
+      42,
+      123,
+      2026,
+      7,
+      999
+    ],
+    "n_per_seed": 100
+  },
+  "ablations": {
+    "full_voi": {
+      "n": 500,
+      "l1_miss_rate": 0.002,
+      "l2_miss_rate": 0.09,
+      "fp_per_case": 0.466,
+      "defer_rate": 0.0,
+      "false_defer_rate": 0.0,
+      "avg_cost": 1.6,
+      "avg_loss": 7.328,
+      "l1_error_breakdown": {
+        "asked_wrong_target": 1
+      }
+    },
+    "minus_evoi": {
+      "n": 500,
+      "l1_miss_rate": 0.002,
+      "l2_miss_rate": 0.086,
+      "fp_per_case": 0.722,
+      "defer_rate": 0.0,
+      "false_defer_rate": 0.0,
+      "avg_cost": 1.814,
+      "avg_loss": 9.51,
+      "l1_error_breakdown": {
+        "asked_wrong_target": 1
+      }
+    },
+    "minus_rho": {
+      "n": 500,
+      "l1_miss_rate": 0.002,
+      "l2_miss_rate": 0.09,
+      "fp_per_case": 0.466,
+      "defer_rate": 0.0,
+      "false_defer_rate": 0.0,
+      "avg_cost": 1.6,
+      "avg_loss": 7.328,
+      "l1_error_breakdown": {
+        "asked_wrong_target": 1
+      }
+    },
+    "minus_check": {
+      "n": 500,
+      "l1_miss_rate": 0.002,
+      "l2_miss_rate": 0.09,
+      "fp_per_case": 0.512,
+      "defer_rate": 0.0,
+      "false_defer_rate": 0.0,
+      "avg_cost": 2.0,
+      "avg_loss": 8.096,
+      "l1_error_breakdown": {
+        "asked_wrong_target": 1
+      }
+    },
+    "minus_ask_cost": {
+      "n": 500,
+      "l1_miss_rate": 0.002,
+      "l2_miss_rate": 0.09,
+      "fp_per_case": 0.466,
+      "defer_rate": 0.0,
+      "false_defer_rate": 0.0,
+      "avg_cost": 1.6,
+      "avg_loss": 7.328,
+      "l1_error_breakdown": {
+        "asked_wrong_target": 1
+      }
+    }
+  }
+}
