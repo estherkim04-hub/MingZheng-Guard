@@ -39,6 +39,12 @@ def main() -> None:
         for pol, s in d.get("policies", {}).items():
             lines.append(_row(f"`{pol}` (offline smoke)", s))
 
+    e2_p = RESULTS / "e2_summary.json"
+    if e2_p.exists():
+        d = json.loads(e2_p.read_text(encoding="utf-8"))
+        for pol, s in d.get("main_B2_lam1", {}).items():
+            lines.append(_row(f"`{pol}` (E2 B=2, λ=1)", s))
+
     e1_p = RESULTS / "e1_e3_summary.json"
     if e1_p.exists():
         d = json.loads(e1_p.read_text(encoding="utf-8"))

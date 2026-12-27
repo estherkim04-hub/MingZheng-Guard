@@ -1,0 +1,312 @@
+{
+  "meta": {
+    "seen_rules": 57,
+    "unseen_rules": 16,
+    "seeds": [
+      42,
+      123,
+      2026,
+      7,
+      999
+    ],
+    "n_per_seed": 100,
+    "tau_alpha_0.02": 1.0
+  },
+  "main_B2_lam1": {
+    "no_ask": {
+      "n": 500,
+      "l1_miss_rate": 0.004,
+      "l2_miss_rate": 0.1,
+      "fp_per_case": 0.834,
+      "defer_rate": 0.0,
+      "false_defer_rate": 0.0,
+      "avg_cost": 0.0,
+      "avg_loss": 9.072,
+      "l1_error_breakdown": {
+        "no_action_miss": 2
+      },
+      "decision_regret": 9.072
+    },
+    "pi_rule": {
+      "n": 500,
+      "l1_miss_rate": 0.002,
+      "l2_miss_rate": 0.1,
+      "fp_per_case": 0.592,
+      "defer_rate": 0.0,
+      "false_defer_rate": 0.0,
+      "avg_cost": 2.0,
+      "avg_loss": 8.936,
+      "l1_error_breakdown": {
+        "asked_wrong_target": 1
+      },
+      "decision_regret": 8.936
+    },
+    "max_entropy": {
+      "n": 500,
+      "l1_miss_rate": 0.002,
+      "l2_miss_rate": 0.062,
+      "fp_per_case": 0.596,
+      "defer_rate": 0.0,
+      "false_defer_rate": 0.0,
+      "avg_cost": 2.0,
+      "avg_loss": 8.208,
+      "l1_error_breakdown": {
+        "asked_wrong_target": 1
+      },
+      "decision_regret": 8.208
+    },
+    "static_severity": {
+      "n": 500,
+      "l1_miss_rate": 0.002,
+      "l2_miss_rate": 0.1,
+      "fp_per_case": 0.536,
+      "defer_rate": 0.0,
+      "false_defer_rate": 0.0,
+      "avg_cost": 2.0,
+      "avg_loss": 8.488,
+      "l1_error_breakdown": {
+        "asked_wrong_target": 1
+      },
+      "decision_regret": 8.488
+    },
+    "pi_voi": {
+      "n": 500,
+      "l1_miss_rate": 0.002,
+      "l2_miss_rate": 0.09,
+      "fp_per_case": 0.466,
+      "defer_rate": 0.0,
+      "false_defer_rate": 0.0,
+      "avg_cost": 1.6,
+      "avg_loss": 7.328,
+      "l1_error_breakdown": {
+        "asked_wrong_target": 1
+      },
+      "decision_regret": 7.328
+    },
+    "pi_voi_conformal": {
+      "n": 500,
+      "l1_miss_rate": 0.002,
+      "l2_miss_rate": 0.09,
+      "fp_per_case": 0.466,
+      "defer_rate": 0.0,
+      "false_defer_rate": 0.0,
+      "avg_cost": 1.6,
+      "avg_loss": 7.328,
+      "l1_error_breakdown": {
+        "asked_wrong_target": 1
+      },
+      "decision_regret": 7.328
+    },
+    "oracle": {
+      "n": 500,
+      "l1_miss_rate": 0.0,
+      "l2_miss_rate": 0.0,
+      "fp_per_case": 0.0,
+      "defer_rate": 0.0,
+      "false_defer_rate": 0.0,
+      "avg_cost": 0.0,
+      "avg_loss": 0.0,
+      "l1_error_breakdown": {},
+      "decision_regret": 0.0
+    }
+  },
+  "budget_sweep_lam1": {
+    "B=1.0": {
+      "no_ask": {
+        "n": 500,
+        "l1_miss_rate": 0.004,
+        "l2_miss_rate": 0.1,
+        "fp_per_case": 0.834,
+        "defer_rate": 0.0,
+        "false_defer_rate": 0.0,
+        "avg_cost": 0.0,
+        "avg_loss": 9.072,
+        "l1_error_breakdown": {
+          "no_action_miss": 2
+        }
+      },
+      "pi_rule": {
+        "n": 500,
+        "l1_miss_rate": 0.004,
+        "l2_miss_rate": 0.1,
+        "fp_per_case": 0.706,
+        "defer_rate": 0.0,
+        "false_defer_rate": 0.0,
+        "avg_cost": 1.0,
+        "avg_loss": 9.048,
+        "l1_error_breakdown": {
+          "asked_wrong_target": 2
+        }
+      },
+      "max_entropy": {
+        "n": 500,
+        "l1_miss_rate": 0.004,
+        "l2_miss_rate": 0.078,
+        "fp_per_case": 0.654,
+        "defer_rate": 0.0,
+        "false_defer_rate": 0.0,
+        "avg_cost": 1.0,
+        "avg_loss": 8.192,
+        "l1_error_breakdown": {
+          "asked_wrong_target": 2
+        }
+      },
+      "static_severity": {
+        "n": 500,
+        "l1_miss_rate": 0.002,
+        "l2_miss_rate": 0.1,
+        "fp_per_case": 0.602,
+        "defer_rate": 0.0,
+        "false_defer_rate": 0.0,
+        "avg_cost": 1.0,
+        "avg_loss": 8.016,
+        "l1_error_breakdown": {
+          "asked_wrong_target": 1
+        }
+      },
+      "pi_voi": {
+        "n": 500,
+        "l1_miss_rate": 0.002,
+        "l2_miss_rate": 0.098,
+        "fp_per_case": 0.558,
+        "defer_rate": 0.0,
+        "false_defer_rate": 0.0,
+        "avg_cost": 0.8,
+        "avg_loss": 7.424,
+        "l1_error_breakdown": {
+          "asked_wrong_target": 1
+        }
+      }
+    },
+    "B=2.0": {
+      "no_ask": {
+        "n": 500,
+        "l1_miss_rate": 0.004,
+        "l2_miss_rate": 0.1,
+        "fp_per_case": 0.834,
+        "defer_rate": 0.0,
+        "false_defer_rate": 0.0,
+        "avg_cost": 0.0,
+        "avg_loss": 9.072,
+        "l1_error_breakdown": {
+          "no_action_miss": 2
+        }
+      },
+      "pi_rule": {
+        "n": 500,
+        "l1_miss_rate": 0.002,
+        "l2_miss_rate": 0.1,
+        "fp_per_case": 0.592,
+        "defer_rate": 0.0,
+        "false_defer_rate": 0.0,
+        "avg_cost": 2.0,
+        "avg_loss": 8.936,
+        "l1_error_breakdown": {
+          "asked_wrong_target": 1
+        }
+      },
+      "max_entropy": {
+        "n": 500,
+        "l1_miss_rate": 0.002,
+        "l2_miss_rate": 0.062,
+        "fp_per_case": 0.596,
+        "defer_rate": 0.0,
+        "false_defer_rate": 0.0,
+        "avg_cost": 2.0,
+        "avg_loss": 8.208,
+        "l1_error_breakdown": {
+          "asked_wrong_target": 1
+        }
+      },
+      "static_severity": {
+        "n": 500,
+        "l1_miss_rate": 0.002,
+        "l2_miss_rate": 0.1,
+        "fp_per_case": 0.536,
+        "defer_rate": 0.0,
+        "false_defer_rate": 0.0,
+        "avg_cost": 2.0,
+        "avg_loss": 8.488,
+        "l1_error_breakdown": {
+          "asked_wrong_target": 1
+        }
+      },
+      "pi_voi": {
+        "n": 500,
+        "l1_miss_rate": 0.002,
+        "l2_miss_rate": 0.09,
+        "fp_per_case": 0.466,
+        "defer_rate": 0.0,
+        "false_defer_rate": 0.0,
+        "avg_cost": 1.6,
+        "avg_loss": 7.328,
+        "l1_error_breakdown": {
+          "asked_wrong_target": 1
+        }
+      }
+    },
+    "B=3.0": {
+      "no_ask": {
+        "n": 500,
+        "l1_miss_rate": 0.004,
+        "l2_miss_rate": 0.1,
+        "fp_per_case": 0.834,
+        "defer_rate": 0.0,
+        "false_defer_rate": 0.0,
+        "avg_cost": 0.0,
+        "avg_loss": 9.072,
+        "l1_error_breakdown": {
+          "no_action_miss": 2
+        }
+      },
+      "pi_rule": {
+        "n": 500,
+        "l1_miss_rate": 0.002,
+        "l2_miss_rate": 0.1,
+        "fp_per_case": 0.478,
+        "defer_rate": 0.0,
+        "false_defer_rate": 0.0,
+        "avg_cost": 3.0,
+        "avg_loss": 9.024,
+        "l1_error_breakdown": {
+          "asked_wrong_target": 1
+        }
+      },
+      "max_entropy": {
+        "n": 500,
+        "l1_miss_rate": 0.0,
+        "l2_miss_rate": 0.046,
+        "fp_per_case": 0.548,
+        "defer_rate": 0.0,
+        "false_defer_rate": 0.0,
+        "avg_cost": 3.0,
+        "avg_loss": 8.304,
+        "l1_error_breakdown": {}
+      },
+      "static_severity": {
+        "n": 500,
+        "l1_miss_rate": 0.0,
+        "l2_miss_rate": 0.1,
+        "fp_per_case": 0.444,
+        "defer_rate": 0.0,
+        "false_defer_rate": 0.0,
+        "avg_cost": 3.0,
+        "avg_loss": 8.552,
+        "l1_error_breakdown": {}
+      },
+      "pi_voi": {
+        "n": 500,
+        "l1_miss_rate": 0.002,
+        "l2_miss_rate": 0.076,
+        "fp_per_case": 0.394,
+        "defer_rate": 0.0,
+        "false_defer_rate": 0.0,
+        "avg_cost": 2.4,
+        "avg_loss": 7.272,
+        "l1_error_breakdown": {
+          "asked_wrong_target": 1
+        }
+      }
+    }
+  }
+}

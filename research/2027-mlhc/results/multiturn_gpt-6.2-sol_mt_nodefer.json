@@ -1,0 +1,20 @@
+{
+  "model": "gpt-6.2-sol",
+  "mode": "multiturn_B2_nodefer",
+  "budget": 2.0,
+  "n_cases": 15,
+  "errors": 1,
+  "summary": {
+    "n": 14,
+    "l1_miss_rate": 0.2857,
+    "l2_miss_rate": 0.2143,
+    "fp_per_case": 0.7857,
+    "defer_rate": 0.0,
+    "false_defer_rate": 0.0,
+    "avg_cost": 0.4571,
+    "avg_loss": 39.6,
+    "l1_error_breakdown": {
+      "no_action_miss": 4
+    }
+  }
+}

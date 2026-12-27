@@ -116,9 +116,34 @@ def run_policy(
                 break
 
             chosen = None
-            if policy == "pi_rule":
+            if policy == "oracle":
+                # Upper bound: knows ground truth s with zero action cost
+                alerted = {
+                    r["rule_id"]
+                    for r in rules
+                    if all(ep.truth.get(c["cid"], 0) == 1 for c in r.get("concepts", []))
+                }
+                return Decision(alerted=alerted, deferred=False, actions=[], total_cost=0.0), 0.0
+            elif policy == "pi_rule":
                 # Fixed rule order: L1 first, then L2
                 candidates.sort(key=lambda x: (0 if x[1]["severity"] == "L1" else 1, x[0]))
+                cid, r, c = candidates[0]
+                if spent + COST_ASK > budget:
+                    break
+                chosen = ("ask", cid, c, 0.0)
+            elif policy == "max_entropy":
+                # Ask the most uncertain premise (highest binary entropy) regardless of severity
+                def _ent(p: float) -> float:
+                    p = min(1 - 1e-9, max(1e-9, p))
+                    return -(p * math.log2(p) + (1 - p) * math.log2(1 - p))
+                candidates.sort(key=lambda x: _ent(belief[x[0]]), reverse=True)
+                cid, r, c = candidates[0]
+                if spent + COST_ASK > budget:
+                    break
+                chosen = ("ask", cid, c, 0.0)
+            elif policy == "static_severity":
+                # Pick highest static severity weight, breaking ties by uncertainty
+                candidates.sort(key=lambda x: (_rule_severity_weight(x[1]), 4 * belief[x[0]] * (1 - belief[x[0]])), reverse=True)
                 cid, r, c = candidates[0]
                 if spent + COST_ASK > budget:
                     break
