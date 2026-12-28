@@ -12,6 +12,7 @@ from retrieval099 import retrieve, QUERIES
 api = Blueprint('assist', __name__)
 vision_lock = Lock()
 ocr_lock = Lock()
+speech_lock = Lock()
 JPEG_SOI = b'\xff\xd8\xff'
 
 
@@ -116,6 +117,35 @@ def ocr():
         abort(503)
     finally:
         ocr_lock.release()
+
+
+# Speech to text after a short synthetic dictation. Same isolation as OCR: CPU only,
+# one at a time, audio is never written to disk. Similar drug names are only suggested.
+@api.post('/api/asr')
+def speech():
+    import asr
+    if request.mimetype != 'audio/wav' or request.headers.get('X-Synthetic') != 'yes':
+        abort(400)
+    if not asr.ready():
+        return jsonify(error='语音模型未就绪，请先安装语音组件，或手工输入'), 503
+    blob = request.get_data(cache=False)
+    if len(blob) > asr.MAX_BYTES or not blob.startswith(b'RIFF'):
+        abort(400)
+    if not speech_lock.acquire(False):
+        abort(429)
+    try:
+        proc = subprocess.run([sys.executable, str(Path(asr.__file__).resolve())],
+                              input=blob, capture_output=True, timeout=60,
+                              env=dict(os.environ, CUDA_VISIBLE_DEVICES=''))
+        if proc.returncode:
+            err = proc.stderr.decode('utf-8', 'replace').strip()[-240:]
+            current_app.logger.warning('speech subprocess failed rc=%s err=%s', proc.returncode, err)
+            abort(503)
+        return jsonify(json.loads(proc.stdout.decode('utf-8')))
+    except (subprocess.TimeoutExpired, ValueError):
+        abort(503)
+    finally:
+        speech_lock.release()
 
 
 def analyze():
